@@ -1,0 +1,9 @@
+{
+  "name": "MindCare Exam Wellness Tracker",
+  "short_name": "MindCare",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#eef2ff",
+  "theme_color": "#4f46e5",
+  "description": "Offline-first wellness tracker for students."
+}

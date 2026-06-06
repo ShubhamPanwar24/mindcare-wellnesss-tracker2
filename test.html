@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><title>MindCare Tests</title><style>body{font-family:system-ui;padding:20px}.pass{color:green}.fail{color:red}</style></head><body><h1>MindCare Browser Tests</h1><pre id="out"></pre><script type="module">
+import { riskLevel, average, streak, suggestion, botReply } from '../src/wellness.js';
+const out=document.getElementById('out'); let passed=0, failed=0;
+function test(name, fn){ try{ fn(); out.innerHTML += `✅ ${name}
+`; passed++; } catch(e){ out.innerHTML += `❌ ${name}: ${e.message}
+`; failed++; }}
+function eq(a,b){ if(a!==b) throw new Error(`${a} !== ${b}`); }
+test('riskLevel returns no data',()=>eq(riskLevel([]).label,'No data yet'));
+test('average mood works',()=>eq(average([{mood:5},{mood:3}], 'mood'), '4.0'));
+test('suggestion for low sleep',()=>eq(suggestion({stress:3,sleep:5,trigger:'Other',mood:3}).includes('Sleep'), true));
+test('bot handles mock score',()=>eq(botReply('low mock score').includes('Mock'), true));
+test('streak returns number',()=>eq(typeof streak([]), 'number'));
+out.innerHTML += `
+Passed: ${passed} Failed: ${failed}`;
+</script></body></html>
